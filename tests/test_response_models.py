@@ -33,7 +33,7 @@ BASE_URL = "https://api.datamaxiplus.com"
 
 
 def test_candle_row_fields():
-    assert set(CandleRow.__annotations__) == {"d", "o", "h", "l", "c", "v"}
+    assert set(CandleRow.__annotations__) == {"d", "o", "h", "l", "c", "v", "vfiat"}
     assert set(CandleResponse.__annotations__) == {"data"}
 
 
@@ -60,7 +60,17 @@ def test_ticker_data_fields():
 @responses.activate
 def test_candle_pandas_false_matches_envelope_shape():
     payload = {
-        "data": [{"d": "1700000000", "o": "1", "h": "2", "l": "1", "c": "2", "v": "9"}]
+        "data": [
+            {
+                "d": "1700000000",
+                "o": "1",
+                "h": "2",
+                "l": "1",
+                "c": "2",
+                "v": "9",
+                "vfiat": "18",
+            }
+        ]
     }
     responses.add(
         responses.GET, re.compile(".*/api/v1/cex/candle.*"), json=payload, status=200

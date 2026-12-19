@@ -59,6 +59,8 @@ asyncio.run(main())
 
 - `from_unix` and `to_unix` use Unix timestamps in seconds.
 - Set `pandas=False` to return the raw dict response.
+- `v` is volume in the base token (BTC for BTC-USDT). `vfiat` is volume in the
+  requested `currency`, estimated as `v` x close; don't multiply it by price again.
 
 ::: datamaxi.resources.CexCandle
     options:

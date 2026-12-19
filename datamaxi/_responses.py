@@ -115,6 +115,8 @@ class CexCandleView:
     open: float = 0.0
     # specifies trading volume (base token) of the candle
     volume: float = 0.0
+    # specifies trading volume of the candle in the requested fiat, estimated as base token volume x close price
+    vfiat: float = 0.0
 
     @classmethod
     def from_dict(cls, data: dict) -> CexCandleView:
@@ -125,6 +127,7 @@ class CexCandleView:
             low=data.get("l", 0.0),
             open=data.get("o", 0.0),
             volume=data.get("v", 0.0),
+            vfiat=data.get("vfiat", 0.0),
         )
 
 
