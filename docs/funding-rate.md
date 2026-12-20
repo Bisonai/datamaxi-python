@@ -1,6 +1,7 @@
 # Funding Rate
 
-Historical and latest funding rates for perpetual futures.
+Historical and latest funding rates for perpetual futures, and funding rate
+gaps between exchanges.
 
 ## Usage
 
@@ -23,6 +24,9 @@ history, next_request = maxi.funding_rate.history(
 )
 
 latest = maxi.funding_rate.latest(exchange="binance", symbol="BTC-USDT")
+
+# Biggest funding rate gaps between exchanges, per token
+gaps = maxi.funding_rate.gaps(time_range="now", sort_key="apr", min_venues=3)
 ```
 
 </details>
@@ -49,6 +53,8 @@ async def main():
 
         latest = await client.funding_rate.latest(exchange="binance", symbol="BTC-USDT")
 
+        gaps = await client.funding_rate.gaps(time_range="-7d", sort_key="gap")
+
 
 asyncio.run(main())
 ```
@@ -59,6 +65,11 @@ asyncio.run(main())
 
 - Pagination returns a `next_request` function for the next page.
 - Set `pandas=False` to return the raw dict response.
+- `gaps` returns the raw dict (`data`, `page`, `limit`, `total`, ...) with the
+  API's camelCase keys. Each row pairs the exchange with the highest rate
+  (`shortLeg`) and the lowest (`longLeg`); `gap`, `annualizedEdge` and each
+  leg's `rate` are fractions (0.001 = 0.1%). With `time_range="now"` rates are
+  per each exchange's own interval (`intervalHours`), so sort by `apr`.
 
 ::: datamaxi.resources.FundingRate
     options:

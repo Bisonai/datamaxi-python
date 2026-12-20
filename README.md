@@ -383,6 +383,14 @@ df = maxi.funding_rate.latest(
     limit=None,              # Optional: limit results
     pandas=True              # Optional: return DataFrame or dict
 )
+
+# Funding rate gaps between exchanges, per token (raw dict)
+gaps = maxi.funding_rate.gaps(
+    time_range="now",        # Optional: "now", "-1d", "-7d", "-30d"
+    sort_key="apr",          # Optional: "apr", "gap", "venues"
+    min_venues=3,            # Optional: minimum exchanges with a rate
+    exchanges=None,          # Optional: e.g. "binance,bybit,okx"
+)
 ```
 
 #### Liquidation

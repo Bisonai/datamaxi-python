@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Callable, Tuple, List, Union, Optional, TYPE_CHECKING
+from typing import Any, Callable, Dict, Tuple, List, Union, Optional, TYPE_CHECKING
 
 from datamaxi.aio._core import AsyncResource
 from datamaxi.lib.utils import check_required_parameter, check_required_parameters
+from datamaxi.resources.funding_rate import build_funding_rate_gaps_params
 from datamaxi.resources.responses import FundingHistoryResponse, LatestFundingRate
 from datamaxi.lib.constants import ASC, DESC, SortOrder
 
@@ -96,3 +97,38 @@ class AsyncFundingRate(AsyncResource):
     async def symbols(self, exchange: str) -> List[str]:
         check_required_parameter(exchange, "exchange")
         return await self.request_endpoint("funding_rate_symbols", exchange=exchange)
+
+    async def gaps(
+        self,
+        time_range: Optional[str] = None,
+        sort_key: Optional[str] = None,
+        sort: Optional[SortOrder] = None,
+        page: int = 1,
+        limit: int = 50,
+        query: Optional[str] = None,
+        exchanges: Optional[str] = None,
+        min_gap: Optional[float] = None,
+        min_apr: Optional[float] = None,
+        min_venues: Optional[int] = None,
+        min_source_volume: Optional[float] = None,
+        min_target_volume: Optional[float] = None,
+        currency: Optional[str] = None,
+        conversion_base: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        params = build_funding_rate_gaps_params(
+            time_range=time_range,
+            sort_key=sort_key,
+            sort=sort,
+            page=page,
+            limit=limit,
+            query=query,
+            exchanges=exchanges,
+            min_gap=min_gap,
+            min_apr=min_apr,
+            min_venues=min_venues,
+            min_source_volume=min_source_volume,
+            min_target_volume=min_target_volume,
+            currency=currency,
+            conversion_base=conversion_base,
+        )
+        return await self.request_endpoint("funding_rate_gaps", **params)

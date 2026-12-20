@@ -41,6 +41,7 @@ _INDEX = {"data": [{"d": "1", "p": "1"}]}
 _CHANNELS = {"data": [{"channelName": "alpha", "category": "news"}]}
 _MESSAGES = {"data": [{"channelName": "alpha", "message": "gm"}]}
 _TREND = [{"d": "2024-01-01", "v": 10}]
+_GAPS = {"data": [{"id": "BTC", "gap": 0.0004}], "page": 1, "limit": 50, "total": 1}
 
 ROUTES = {
     "/api/v1/cex/fees": _FEE,
@@ -50,6 +51,7 @@ ROUTES = {
     "/api/v1/cex/symbol/metadata": _META,
     "/api/v1/funding-rate/history": _HISTORY,
     "/api/v1/funding-rate/latest": _LATEST,
+    "/api/v1/funding-rate/gaps": _GAPS,
     "/api/v1/forex": _FOREX,
     "/api/v1/premium": _PREMIUM,
     "/api/v1/liquidation/heatmap": _HEATMAP,
@@ -218,3 +220,20 @@ def test_async_funding_history_and_latest():
     hist, latest = _run(run())
     assert hist == _HISTORY
     assert latest == _LATEST
+
+
+def test_async_funding_gaps():
+    async def run():
+        async with _dm() as c:
+            return await c.funding_rate.gaps(time_range="-1d", sort_key="apr")
+
+    assert _run(run()) == _GAPS
+
+
+def test_async_funding_gaps_validates_before_request():
+    async def run():
+        async with _dm() as c:
+            await c.funding_rate.gaps(sort_key="volume")
+
+    with pytest.raises(ValueError):
+        _run(run())
