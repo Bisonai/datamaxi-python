@@ -823,6 +823,7 @@ uv run pytest tests/ -v
 
 - [Official Website](https://datamaxiplus.com/)
 - [Documentation](https://docs.datamaxiplus.com/)
+- [Telegram (EN)](https://t.me/datamaxiplus_global)
 
 ## Contributing
 
