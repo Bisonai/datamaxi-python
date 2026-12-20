@@ -1,0 +1,25 @@
+# PR guard for the version-driven release (release.yml): a PR may not set a
+# version below the latest tag, or change it to one that is already released.
+name: Version check
+
+on:
+  pull_request:
+    paths: ["datamaxi/__version__.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  version-check:
+    name: version-check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Compare PR version with base and tags
+        run: |
+          read_v() { python3 -c 'import re,sys; print(re.search(r"__version__\s*=\s*\"([^\"]+)\"", sys.stdin.read()).group(1))'; }
+          pr=$(read_v < datamaxi/__version__.py)
+          base=$(git show "${{ github.event.pull_request.base.sha }}:datamaxi/__version__.py" | read_v)
+          python3 .github/scripts/check_version.py pr "$pr" "$base"
