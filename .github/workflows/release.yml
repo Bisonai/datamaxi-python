@@ -33,8 +33,10 @@ jobs:
     steps:
       - name: Only release from main
         if: github.ref != 'refs/heads/main'
+        env:
+          REF: ${{ github.ref }}
         run: |
-          echo "::error::releases run from main only (got ${{ github.ref }})"
+          echo "::error::releases run from main only (got $REF)"
           exit 1
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -46,7 +48,9 @@ jobs:
           echo "version=$v" >> "$GITHUB_OUTPUT"
       - name: Compare with tags
         id: check
-        run: python3 .github/scripts/check_version.py release "${{ steps.v.outputs.version }}"
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: python3 .github/scripts/check_version.py release "$VERSION"
 
   test:
     name: Test
@@ -76,8 +80,9 @@ jobs:
       - run: python3 -m pip install --user build
       - run: python3 -m build
       - name: Built files carry the release version
+        env:
+          v: ${{ needs.version.outputs.version }}
         run: |
-          v="${{ needs.version.outputs.version }}"
           ls dist
           test -f "dist/datamaxi-$v.tar.gz"
           test -f "dist/datamaxi-$v-py3-none-any.whl"
