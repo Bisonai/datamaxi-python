@@ -199,6 +199,106 @@ class ForexResponse:
 
 
 @dataclass
+class FundingRateGapsLeg:
+    exchange_id: str = ""
+    icon: str = ""
+    interval_hours: Optional[int] = None
+    name: str = ""
+    price: Optional[float] = None
+    # funding rate as a fraction: the live rate per interval, or the total settled over the window
+    rate: float = 0.0
+    url: str = ""
+    volume24h: Optional[float] = None
+
+    @classmethod
+    def from_dict(cls, data: dict) -> FundingRateGapsLeg:
+        return cls(
+            exchange_id=data.get("exchangeId", ""),
+            icon=data.get("icon", ""),
+            interval_hours=data.get("intervalHours"),
+            name=data.get("name", ""),
+            price=data.get("price"),
+            rate=data.get("rate", 0.0),
+            url=data.get("url", ""),
+            volume24h=data.get("volume24h"),
+        )
+
+
+@dataclass
+class FundingRateGapsResponse:
+    data: List[FundingRateGapsRow] = field(default_factory=list)
+    # window length in days, 0 for now
+    days: int = 0
+    limit: int = 0
+    page: int = 0
+    # resolved sort order
+    sort: str = ""
+    time_range: str = ""
+    # number of tokens matching the filters, across all pages
+    total: int = 0
+
+    @classmethod
+    def from_dict(cls, data: dict) -> FundingRateGapsResponse:
+        return cls(
+            data=_as_models(FundingRateGapsRow, data.get("data")),
+            days=data.get("days", 0),
+            limit=data.get("limit", 0),
+            page=data.get("page", 0),
+            sort=data.get("sort", ""),
+            time_range=data.get("time_range", ""),
+            total=data.get("total", 0),
+        )
+
+
+@dataclass
+class FundingRateGapsRow:
+    # gap scaled to a year, taking each side's funding interval into account
+    annualized_edge: float = 0.0
+    # shortLeg.rate - longLeg.rate as a fraction (0.01 = 1%)
+    gap: float = 0.0
+    id: str = ""
+    # true when the two sides settle at different intervals
+    interval_mismatch: bool = False
+    # exchange with the lowest rate: the side to go long on
+    long_leg: Optional[FundingRateGapsLeg] = None
+    # exchange with the highest rate: the side to short
+    short_leg: Optional[FundingRateGapsLeg] = None
+    token: Optional[FundingRateGapsToken] = None
+    # number of exchanges with a usable rate for the token
+    venue_count: int = 0
+
+    @classmethod
+    def from_dict(cls, data: dict) -> FundingRateGapsRow:
+        return cls(
+            annualized_edge=data.get("annualizedEdge", 0.0),
+            gap=data.get("gap", 0.0),
+            id=data.get("id", ""),
+            interval_mismatch=data.get("intervalMismatch", False),
+            long_leg=_as_model(FundingRateGapsLeg, data.get("longLeg")),
+            short_leg=_as_model(FundingRateGapsLeg, data.get("shortLeg")),
+            token=_as_model(FundingRateGapsToken, data.get("token")),
+            venue_count=data.get("venueCount", 0),
+        )
+
+
+@dataclass
+class FundingRateGapsToken:
+    icon: str = ""
+    id: str = ""
+    name: str = ""
+    symbol: str = ""
+
+    @classmethod
+    def from_dict(cls, data: dict) -> FundingRateGapsToken:
+        return cls(
+            icon=data.get("icon", ""),
+            id=data.get("id", ""),
+            name=data.get("name", ""),
+            symbol=data.get("symbol", ""),
+        )
+
+
+@dataclass
 class FundingRateHistoryResponse:
     data: List[FundingRateHistoryView] = field(default_factory=list)
     exchange: str = ""
@@ -586,7 +686,7 @@ class LiquidationStatsResponse:
     total: float = 0.0
     # distinct exchanges
     venues: int = 0
-    # "1h" | "4h" | "24h"
+    # "1h" | "4h" | "24h" | "7d"
     window: str = ""
 
     @classmethod
