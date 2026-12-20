@@ -191,3 +191,14 @@ def test_gaps_sends_all_params():
 def test_gaps_rejects_invalid_args(kwargs):
     with pytest.raises(ValueError):
         _client().gaps(**kwargs)
+
+
+def test_gaps_enums_match_registry():
+    from datamaxi._endpoints import ENDPOINTS
+    from datamaxi.resources import funding_rate as fr
+
+    params = ENDPOINTS["funding_rate_gaps"]["params"]
+    assert set(fr.GAPS_TIME_RANGES) == set(params["time_range"]["enum"])
+    assert set(fr.GAPS_SORT_KEYS) == set(params["sort_key"]["enum"])
+    assert set(fr.GAPS_CURRENCIES) == set(params["currency"]["enum"])
+    assert set(fr.GAPS_CONVERSION_BASES) == set(params["conversion_base"]["enum"])
