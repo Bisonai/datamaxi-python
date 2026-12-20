@@ -238,6 +238,7 @@ df = maxi.cex.candle(
     to_unix=None,            # Optional: end time (unix timestamp)
     pandas=True              # Optional: return DataFrame (default) or dict
 )
+# Columns: o, h, l, c, v (volume in base token), vfiat (volume in `currency`, v x close)
 ```
 
 #### CEX Ticker Data

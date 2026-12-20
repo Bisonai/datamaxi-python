@@ -35,6 +35,7 @@ class CandleRow(TypedDict):
     l: str  # low price
     c: str  # close price
     v: str  # trading volume (base token)
+    vfiat: str  # trading volume in the requested currency, estimated as v x close
 
 
 class CandleResponse(TypedDict):
