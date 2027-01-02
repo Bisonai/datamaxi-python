@@ -1195,30 +1195,30 @@
 <summary>Sync</summary>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datamaxi</span><span class="w"> </span><span class="kn">import</span> <span class="n">Datamaxi</span>
 
-<span class="n">maxi</span> <span class="o">=</span> <span class="n">Datamaxi</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="s2">&quot;YOUR_API_KEY&quot;</span><span class="p">)</span>
+<span class="n">maxi</span> <span class="o">=</span> <span class="n">Datamaxi</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="s2">"YOUR_API_KEY"</span><span class="p">)</span>
 
 <span class="c1"># Recent liquidation events for a single futures symbol</span>
-<span class="n">events</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">events</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 
 <span class="c1"># Firehose: most recent events across every symbol</span>
 <span class="n">feed</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">feed</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 
 <span class="c1"># Token x exchange liquidation heatmap over a rolling window</span>
-<span class="n">heatmap</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">&quot;1h&quot;</span><span class="p">,</span> <span class="n">topN</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">heatmap</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">"1h"</span><span class="p">,</span> <span class="n">topN</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 
 <span class="c1"># Liquidation KPI stats over a rolling window</span>
-<span class="n">stats</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">&quot;1h&quot;</span><span class="p">)</span>
+<span class="n">stats</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">"1h"</span><span class="p">)</span>
 
 <span class="c1"># Coinglass-style liquidation map (price x leverage tier)</span>
-<span class="n">liq_map</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">quote</span><span class="o">=</span><span class="s2">&quot;USDT&quot;</span><span class="p">)</span>
+<span class="n">liq_map</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">quote</span><span class="o">=</span><span class="s2">"USDT"</span><span class="p">)</span>
 
 <span class="c1"># Bucketed long / short liquidation USD time series + price line</span>
 <span class="n">history</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">symbol_history</span><span class="p">(</span>
-    <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">,</span>
-    <span class="n">quote</span><span class="o">=</span><span class="s2">&quot;USDT&quot;</span><span class="p">,</span>
-    <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span>
-    <span class="n">interval</span><span class="o">=</span><span class="s2">&quot;5m&quot;</span><span class="p">,</span>
-    <span class="n">window</span><span class="o">=</span><span class="s2">&quot;24h&quot;</span><span class="p">,</span>
+    <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">,</span>
+    <span class="n">quote</span><span class="o">=</span><span class="s2">"USDT"</span><span class="p">,</span>
+    <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span>
+    <span class="n">interval</span><span class="o">=</span><span class="s2">"5m"</span><span class="p">,</span>
+    <span class="n">window</span><span class="o">=</span><span class="s2">"24h"</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 </details>
@@ -1229,29 +1229,29 @@
 
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="k">async</span> <span class="k">with</span> <span class="n">AsyncDatamaxi</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="s2">&quot;YOUR_API_KEY&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">AsyncDatamaxi</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="s2">"YOUR_API_KEY"</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
         <span class="c1"># Recent liquidation events for a single futures symbol</span>
-        <span class="n">events</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">liquidation</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+        <span class="n">events</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">liquidation</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 
         <span class="c1"># Firehose: most recent events across every symbol</span>
         <span class="n">feed</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">feed</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 
         <span class="c1"># Token x exchange liquidation heatmap over a rolling window</span>
-        <span class="n">heatmap</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">&quot;1h&quot;</span><span class="p">,</span> <span class="n">topN</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="n">heatmap</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">"1h"</span><span class="p">,</span> <span class="n">topN</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 
         <span class="c1"># Liquidation KPI stats over a rolling window</span>
-        <span class="n">stats</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">&quot;1h&quot;</span><span class="p">)</span>
+        <span class="n">stats</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">"1h"</span><span class="p">)</span>
 
         <span class="c1"># Coinglass-style liquidation map (price x leverage tier)</span>
-        <span class="n">liq_map</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">quote</span><span class="o">=</span><span class="s2">&quot;USDT&quot;</span><span class="p">)</span>
+        <span class="n">liq_map</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">quote</span><span class="o">=</span><span class="s2">"USDT"</span><span class="p">)</span>
 
         <span class="c1"># Bucketed long / short liquidation USD time series + price line</span>
         <span class="n">history</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">symbol_history</span><span class="p">(</span>
-            <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">,</span>
-            <span class="n">quote</span><span class="o">=</span><span class="s2">&quot;USDT&quot;</span><span class="p">,</span>
-            <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span>
-            <span class="n">interval</span><span class="o">=</span><span class="s2">&quot;5m&quot;</span><span class="p">,</span>
-            <span class="n">window</span><span class="o">=</span><span class="s2">&quot;24h&quot;</span><span class="p">,</span>
+            <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">,</span>
+            <span class="n">quote</span><span class="o">=</span><span class="s2">"USDT"</span><span class="p">,</span>
+            <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span>
+            <span class="n">interval</span><span class="o">=</span><span class="s2">"5m"</span><span class="p">,</span>
+            <span class="n">window</span><span class="o">=</span><span class="s2">"24h"</span><span class="p">,</span>
         <span class="p">)</span>
 
 
@@ -1471,7 +1471,7 @@
 
 <a href="#datamaxi.resources.Liquidation.heatmap" class="headerlink" title="Permanent link">&para;</a></h2>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">heatmap</span><span class="p">(</span>
-    <span class="n">window</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;1h&quot;</span><span class="p">,</span> <span class="n">topN</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="n">window</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"1h"</span><span class="p">,</span> <span class="n">topN</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
 </code></pre></div>
 
@@ -1520,8 +1520,8 @@
 <a href="#datamaxi.resources.Liquidation.map" class="headerlink" title="Permanent link">&para;</a></h2>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">map</span><span class="p">(</span>
     <span class="n">base</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">exchange</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;binance&quot;</span><span class="p">,</span>
-    <span class="n">quote</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;USDT&quot;</span><span class="p">,</span>
+    <span class="n">exchange</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"binance"</span><span class="p">,</span>
+    <span class="n">quote</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"USDT"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
 </code></pre></div>
 
@@ -1577,7 +1577,7 @@
 
 <a href="#datamaxi.resources.Liquidation.stats" class="headerlink" title="Permanent link">&para;</a></h2>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">stats</span><span class="p">(</span>
-    <span class="n">window</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;1h&quot;</span><span class="p">,</span>
+    <span class="n">window</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"1h"</span><span class="p">,</span>
     <span class="n">exchange</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">min_volume_usd</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
@@ -1638,10 +1638,10 @@
 <a href="#datamaxi.resources.Liquidation.symbol_history" class="headerlink" title="Permanent link">&para;</a></h2>
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">symbol_history</span><span class="p">(</span>
     <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">quote</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;USDT&quot;</span><span class="p">,</span>
+    <span class="n">quote</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"USDT"</span><span class="p">,</span>
     <span class="n">exchange</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">interval</span><span class="p">:</span> <span class="n">Interval</span> <span class="o">=</span> <span class="s2">&quot;5m&quot;</span><span class="p">,</span>
-    <span class="n">window</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;24h&quot;</span><span class="p">,</span>
+    <span class="n">interval</span><span class="p">:</span> <span class="n">Interval</span> <span class="o">=</span> <span class="s2">"5m"</span><span class="p">,</span>
+    <span class="n">window</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"24h"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
 </code></pre></div>
 
@@ -1837,7 +1837,7 @@ aggregation. Price line stays on Binance unless set.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2024 DataMaxi+
+      Copyright &copy; 2027 DataMaxi+
     </div>
   
   
@@ -1877,10 +1877,15 @@ aggregation. Price line stays on Binance unless set.</p>
     
     
     
-      
-      
+    <a href="https://t.me/datamaxiplus_global" target="_blank" rel="noopener" title="Telegram (EN)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg>
+    </a>
+  
     
-    <a href="https://t.me/datamaxiplus" target="_blank" rel="noopener" title="t.me" class="md-social__link">
+    
+    
+    
+    <a href="https://t.me/datamaxiplus" target="_blank" rel="noopener" title="Telegram (KR)" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg>
     </a>
   

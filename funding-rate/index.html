@@ -762,6 +762,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#datamaxi.resources.FundingRate.gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gaps
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1116,6 +1127,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#datamaxi.resources.FundingRate.gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gaps
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1145,26 +1167,30 @@
 
 
 <h1 id="funding-rate">Funding Rate<a class="headerlink" href="#funding-rate" title="Permanent link">&para;</a></h1>
-<p>Historical and latest funding rates for perpetual futures.</p>
+<p>Historical and latest funding rates for perpetual futures, and funding rate
+gaps between exchanges.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <details>
 <summary>Sync</summary>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datamaxi</span><span class="w"> </span><span class="kn">import</span> <span class="n">Datamaxi</span>
 
-<span class="n">maxi</span> <span class="o">=</span> <span class="n">Datamaxi</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="s2">&quot;YOUR_API_KEY&quot;</span><span class="p">)</span>
+<span class="n">maxi</span> <span class="o">=</span> <span class="n">Datamaxi</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="s2">"YOUR_API_KEY"</span><span class="p">)</span>
 
 <span class="n">exchanges</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">exchanges</span><span class="p">()</span>
-<span class="n">symbols</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">)</span>
+<span class="n">symbols</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">)</span>
 
 <span class="n">history</span><span class="p">,</span> <span class="n">next_request</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">history</span><span class="p">(</span>
-    <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span>
-    <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span>
+    <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span>
+    <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span>
     <span class="n">page</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
-    <span class="n">sort</span><span class="o">=</span><span class="s2">&quot;desc&quot;</span><span class="p">,</span>
+    <span class="n">sort</span><span class="o">=</span><span class="s2">"desc"</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">latest</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">latest</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">)</span>
+<span class="n">latest</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">latest</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">)</span>
+
+<span class="c1"># Biggest funding rate gaps between exchanges, per token</span>
+<span class="n">gaps</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">gaps</span><span class="p">(</span><span class="n">time_range</span><span class="o">=</span><span class="s2">"now"</span><span class="p">,</span> <span class="n">sort_key</span><span class="o">=</span><span class="s2">"apr"</span><span class="p">,</span> <span class="n">min_venues</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 </code></pre></div>
 </details>
 <details>
@@ -1174,19 +1200,21 @@
 
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="k">async</span> <span class="k">with</span> <span class="n">AsyncDatamaxi</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="s2">&quot;YOUR_API_KEY&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">AsyncDatamaxi</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="s2">"YOUR_API_KEY"</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
         <span class="n">exchanges</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">exchanges</span><span class="p">()</span>
-        <span class="n">symbols</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">)</span>
+        <span class="n">symbols</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">)</span>
 
         <span class="n">history</span><span class="p">,</span> <span class="n">next_request</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">history</span><span class="p">(</span>
-            <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span>
-            <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span>
+            <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span>
+            <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span>
             <span class="n">page</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
             <span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
-            <span class="n">sort</span><span class="o">=</span><span class="s2">&quot;desc&quot;</span><span class="p">,</span>
+            <span class="n">sort</span><span class="o">=</span><span class="s2">"desc"</span><span class="p">,</span>
         <span class="p">)</span>
 
-        <span class="n">latest</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">latest</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">)</span>
+        <span class="n">latest</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">latest</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">)</span>
+
+        <span class="n">gaps</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">gaps</span><span class="p">(</span><span class="n">time_range</span><span class="o">=</span><span class="s2">"-7d"</span><span class="p">,</span> <span class="n">sort_key</span><span class="o">=</span><span class="s2">"gap"</span><span class="p">)</span>
 
 
 <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
@@ -1196,6 +1224,11 @@
 <ul>
 <li>Pagination returns a <code>next_request</code> function for the next page.</li>
 <li>Set <code>pandas=False</code> to return the raw dict response.</li>
+<li><code>gaps</code> returns the raw dict (<code>data</code>, <code>page</code>, <code>limit</code>, <code>total</code>, ...) with the
+  API's camelCase keys. Each row pairs the exchange with the highest rate
+  (<code>shortLeg</code>) and the lowest (<code>longLeg</code>); <code>gap</code>, <code>annualizedEdge</code> and each
+  leg's <code>rate</code> are fractions (0.001 = 0.1%). With <code>time_range="now"</code> rates are
+  per each exchange's own interval (<code>intervalHours</code>), so sort by <code>apr</code>.</li>
 </ul>
 
 
@@ -1540,6 +1573,210 @@
 
 </div>
 
+<div class="doc doc-object doc-function">
+
+
+<h2 id="datamaxi.resources.FundingRate.gaps" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">gaps</span>
+
+
+<a href="#datamaxi.resources.FundingRate.gaps" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">gaps</span><span class="p">(</span>
+    <span class="n">time_range</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">sort_key</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">sort</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">SortOrder</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">page</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+    <span class="n">query</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">exchanges</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_gap</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_apr</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_venues</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_source_volume</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">min_target_volume</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">currency</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">conversion_base</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Fetch funding rate gaps between exchanges, per token.</p>
+<p><code>GET /api/v1/funding-rate/gaps</code></p>
+<p>Each row pairs the exchange with the highest funding rate (short leg)
+and the one with the lowest (long leg) for one token. Unset params use
+the backend defaults.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+            <b><code>time_range</code></b>
+              (<code><span title="str">str</span></code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p><code>now</code> (live rates, default) or total settled
+funding over <code>-1d</code>, <code>-7d</code> or <code>-30d</code></p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>sort_key</code></b>
+              (<code><span title="str">str</span></code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p><code>apr</code> (annualized edge, default), <code>gap</code> or <code>venues</code></p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>sort</code></b>
+              (<code><span title="str">str</span></code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p><code>desc</code> (default) or <code>asc</code></p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>page</code></b>
+              (<code><span title="int">int</span></code>, default:
+                  <code>1</code>
+)
+          –
+          <div class="doc-md-description">
+            <p>Page number</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>limit</code></b>
+              (<code><span title="int">int</span></code>, default:
+                  <code>50</code>
+)
+          –
+          <div class="doc-md-description">
+            <p>Page size (default 50)</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>query</code></b>
+              (<code><span title="str">str</span></code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p>Case-insensitive match on token symbol or name</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>exchanges</code></b>
+              (<code><span title="str">str</span></code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p>Comma-separated exchanges to compare; omit for all</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>min_gap</code></b>
+              (<code><span title="float">float</span></code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p>Minimum gap as a fraction (0.001 = 0.1%)</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>min_apr</code></b>
+              (<code><span title="float">float</span></code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p>Minimum annualized edge as a fraction</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>min_venues</code></b>
+              (<code><span title="int">int</span></code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p>Minimum number of exchanges with a usable rate</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>min_source_volume</code></b>
+              (<code><span title="float">float</span></code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p>Minimum 24h volume on the short side, in <code>currency</code></p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>min_target_volume</code></b>
+              (<code><span title="float">float</span></code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p>Minimum 24h volume on the long side, in <code>currency</code></p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>currency</code></b>
+              (<code><span title="str">str</span></code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p><code>USD</code> (default) or <code>KRW</code>, for price and volume</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>conversion_base</code></b>
+              (<code><span title="str">str</span></code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p><code>USDT</code> (default) or <code>USD</code></p>
+          </div>
+        </li>
+    </ul>
+
+
+<p><span class="doc-section-title">Returns:</span></p>
+    <ul>
+        <li class="doc-section-item field-body">
+              <code><span title="typing.Dict">Dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+          –
+          <div class="doc-md-description">
+            <p>Dict with <code>data</code> (rows), <code>page</code>, <code>limit</code>, <code>total</code>, <code>sort</code>,</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+              <code><span title="typing.Dict">Dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]</code>
+          –
+          <div class="doc-md-description">
+            <p><code>time_range</code> and <code>days</code></p>
+          </div>
+        </li>
+    </ul>
+
+
+    </div>
+
+</div>
+
 
 
   </div>
@@ -1668,7 +1905,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2024 DataMaxi+
+      Copyright &copy; 2027 DataMaxi+
     </div>
   
   
@@ -1708,10 +1945,15 @@
     
     
     
-      
-      
+    <a href="https://t.me/datamaxiplus_global" target="_blank" rel="noopener" title="Telegram (EN)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg>
+    </a>
+  
     
-    <a href="https://t.me/datamaxiplus" target="_blank" rel="noopener" title="t.me" class="md-social__link">
+    
+    
+    
+    <a href="https://t.me/datamaxiplus" target="_blank" rel="noopener" title="Telegram (KR)" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg>
     </a>
   

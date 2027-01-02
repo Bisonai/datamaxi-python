@@ -2092,7 +2092,7 @@ behind optional extras so you only install what you use:</p>
 https://datamaxiplus.com/auth.</p>
 <p>Set it once via the <code>DATAMAXI_API_KEY</code> environment variable (recommended, so the
 key stays out of source code) and every client picks it up automatically:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">DATAMAXI_API_KEY</span><span class="o">=</span><span class="s2">&quot;your_api_key&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">DATAMAXI_API_KEY</span><span class="o">=</span><span class="s2">"your_api_key"</span>
 </code></pre></div>
 <p>Or pass it explicitly to any client: <code>Datamaxi(api_key="your_api_key")</code>.</p>
 <p>Every client accepts the following options:</p>
@@ -2155,28 +2155,28 @@ the others.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datamaxi</span><span class="w"> </span><span class="kn">import</span> <span class="n">Datamaxi</span>
 
 <span class="c1"># The client reads DATAMAXI_API_KEY from the environment automatically.</span>
-<span class="c1"># Alternatively, pass api_key=&quot;your_api_key&quot; explicitly.</span>
+<span class="c1"># Alternatively, pass api_key="your_api_key" explicitly.</span>
 <span class="n">maxi</span> <span class="o">=</span> <span class="n">Datamaxi</span><span class="p">()</span>
 
 <span class="c1"># Telegram and Naver are mounted as `maxi.telegram` / `maxi.naver`.</span>
 <span class="n">channels</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">telegram</span><span class="o">.</span><span class="n">channels</span><span class="p">()</span>
-<span class="n">trend</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">naver</span><span class="o">.</span><span class="n">trend</span><span class="p">(</span><span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">)</span>
+<span class="n">trend</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">naver</span><span class="o">.</span><span class="n">trend</span><span class="p">(</span><span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">)</span>
 
 <span class="c1"># Fetch CEX candle data (returns pandas DataFrame)</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="p">(</span>
-    <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span>
-    <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span>
-    <span class="n">interval</span><span class="o">=</span><span class="s2">&quot;1d&quot;</span><span class="p">,</span>
-    <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">,</span>
+    <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span>
+    <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span>
+    <span class="n">interval</span><span class="o">=</span><span class="s2">"1d"</span><span class="p">,</span>
+    <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 
 <span class="c1"># Fetch ticker data</span>
-<span class="n">ticker</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">)</span>
+<span class="n">ticker</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">ticker</span><span class="p">)</span>
 
 <span class="c1"># Fetch premium data</span>
-<span class="n">premium</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">premium</span><span class="p">(</span><span class="n">asset</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">)</span>
+<span class="n">premium</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">premium</span><span class="p">(</span><span class="n">asset</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">premium</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 </code></pre></div>
 </details>
@@ -2188,19 +2188,19 @@ the others.</p>
 
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="c1"># Reads DATAMAXI_API_KEY from the environment automatically.</span>
-    <span class="c1"># Alternatively, pass api_key=&quot;your_api_key&quot; explicitly.</span>
+    <span class="c1"># Alternatively, pass api_key="your_api_key" explicitly.</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">AsyncDatamaxi</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
         <span class="n">df</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="p">(</span>
-            <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">&quot;1d&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span>
+            <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">"1d"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span>
         <span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 
         <span class="n">ticker</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-            <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span>
+            <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span>
         <span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">ticker</span><span class="p">)</span>
 
-        <span class="n">premium</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">premium</span><span class="p">(</span><span class="n">asset</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">)</span>
+        <span class="n">premium</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">premium</span><span class="p">(</span><span class="n">asset</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">premium</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 
 
@@ -2219,8 +2219,8 @@ async-only — see <a href="#websockets">WebSockets</a> for the full channel lis
     <span class="c1"># Reads DATAMAXI_API_KEY from the environment automatically.</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">AsyncDatamaxiWS</span><span class="p">()</span> <span class="k">as</span> <span class="n">ws</span><span class="p">:</span>
         <span class="c1"># subscribe() returns an async iterator over live messages</span>
-        <span class="k">async</span> <span class="k">for</span> <span class="n">msg</span> <span class="ow">in</span> <span class="k">await</span> <span class="n">ws</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="s2">&quot;BTC-USDT@binance&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">):</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">[</span><span class="s2">&quot;s&quot;</span><span class="p">],</span> <span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;p&quot;</span><span class="p">))</span>  <span class="c1"># symbol, price</span>
+        <span class="k">async</span> <span class="k">for</span> <span class="n">msg</span> <span class="ow">in</span> <span class="k">await</span> <span class="n">ws</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="s2">"BTC-USDT@binance"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">[</span><span class="s2">"s"</span><span class="p">],</span> <span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"p"</span><span class="p">))</span>  <span class="c1"># symbol, price</span>
 
 
 <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
@@ -2273,39 +2273,40 @@ a dedicated page with a Sync/Async tab in the
 <h4 id="cex-candle-data">CEX Candle Data<a class="headerlink" href="#cex-candle-data" title="Permanent link">&para;</a></h4>
 <p>Fetch historical candlestick (OHLCV) data from centralized exchanges.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Get supported exchanges</span>
-<span class="n">exchanges</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="o">.</span><span class="n">exchanges</span><span class="p">(</span><span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">)</span>  <span class="c1"># or &quot;futures&quot;</span>
+<span class="n">exchanges</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="o">.</span><span class="n">exchanges</span><span class="p">(</span><span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">)</span>  <span class="c1"># or "futures"</span>
 
 <span class="c1"># Get supported symbols for an exchange</span>
-<span class="n">symbols</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">)</span>
+<span class="n">symbols</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">)</span>
 
 <span class="c1"># Get supported intervals</span>
 <span class="n">intervals</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="o">.</span><span class="n">intervals</span><span class="p">()</span>
 
 <span class="c1"># Fetch candle data</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="p">(</span>
-    <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span>      <span class="c1"># Required: exchange name</span>
-    <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span>       <span class="c1"># Required: trading pair</span>
-    <span class="n">interval</span><span class="o">=</span><span class="s2">&quot;1d&quot;</span><span class="p">,</span>           <span class="c1"># Required: candle interval (1m, 5m, 15m, 30m, 1h, 4h, 1d)</span>
-    <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">,</span>           <span class="c1"># Required: &quot;spot&quot; or &quot;futures&quot;</span>
-    <span class="n">currency</span><span class="o">=</span><span class="s2">&quot;USD&quot;</span><span class="p">,</span>          <span class="c1"># Optional: price currency (default: USD)</span>
+    <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span>      <span class="c1"># Required: exchange name</span>
+    <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span>       <span class="c1"># Required: trading pair</span>
+    <span class="n">interval</span><span class="o">=</span><span class="s2">"1d"</span><span class="p">,</span>           <span class="c1"># Required: candle interval (1m, 5m, 15m, 30m, 1h, 4h, 1d)</span>
+    <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">,</span>           <span class="c1"># Required: "spot" or "futures"</span>
+    <span class="n">currency</span><span class="o">=</span><span class="s2">"USD"</span><span class="p">,</span>          <span class="c1"># Optional: price currency (default: USD)</span>
     <span class="n">from_unix</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>          <span class="c1"># Optional: start time (unix timestamp)</span>
     <span class="n">to_unix</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>            <span class="c1"># Optional: end time (unix timestamp)</span>
     <span class="n">pandas</span><span class="o">=</span><span class="kc">True</span>              <span class="c1"># Optional: return DataFrame (default) or dict</span>
 <span class="p">)</span>
+<span class="c1"># Columns: o, h, l, c, v (volume in base token), vfiat (volume in `currency`, v x close)</span>
 </code></pre></div>
 <h4 id="cex-ticker-data">CEX Ticker Data<a class="headerlink" href="#cex-ticker-data" title="Permanent link">&para;</a></h4>
 <p>Fetch real-time ticker data from centralized exchanges.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Get supported exchanges</span>
-<span class="n">exchanges</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">exchanges</span><span class="p">(</span><span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">)</span>
+<span class="n">exchanges</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">exchanges</span><span class="p">(</span><span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">)</span>
 
 <span class="c1"># Get supported symbols</span>
-<span class="n">symbols</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">)</span>
+<span class="n">symbols</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">)</span>
 
 <span class="c1"># Fetch ticker data</span>
 <span class="n">ticker</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-    <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span>      <span class="c1"># Required: exchange name</span>
-    <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span>       <span class="c1"># Required: trading pair</span>
-    <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">,</span>           <span class="c1"># Required: &quot;spot&quot; or &quot;futures&quot;</span>
+    <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span>      <span class="c1"># Required: exchange name</span>
+    <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span>       <span class="c1"># Required: trading pair</span>
+    <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">,</span>           <span class="c1"># Required: "spot" or "futures"</span>
     <span class="n">currency</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>           <span class="c1"># Optional: price currency</span>
     <span class="n">conversion_base</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>    <span class="c1"># Optional: conversion base</span>
     <span class="n">pandas</span><span class="o">=</span><span class="kc">True</span>              <span class="c1"># Optional: return DataFrame or dict</span>
@@ -2317,12 +2318,12 @@ a dedicated page with a Sync/Async tab in the
 <span class="n">exchanges</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">fee</span><span class="o">.</span><span class="n">exchanges</span><span class="p">()</span>
 
 <span class="c1"># Get supported symbols</span>
-<span class="n">symbols</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">fee</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">)</span>
+<span class="n">symbols</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">fee</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">)</span>
 
 <span class="c1"># Fetch fee data</span>
 <span class="n">fees</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">fee</span><span class="p">(</span>
-    <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span>      <span class="c1"># Required: exchange name</span>
-    <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span>        <span class="c1"># Required: trading pair</span>
+    <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span>      <span class="c1"># Required: exchange name</span>
+    <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span>        <span class="c1"># Required: trading pair</span>
 <span class="p">)</span>
 </code></pre></div>
 <h4 id="cex-wallet-status">CEX Wallet Status<a class="headerlink" href="#cex-wallet-status" title="Permanent link">&para;</a></h4>
@@ -2331,12 +2332,12 @@ a dedicated page with a Sync/Async tab in the
 <span class="n">exchanges</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">wallet_status</span><span class="o">.</span><span class="n">exchanges</span><span class="p">()</span>
 
 <span class="c1"># Get supported assets</span>
-<span class="n">assets</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">wallet_status</span><span class="o">.</span><span class="n">assets</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">)</span>
+<span class="n">assets</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">wallet_status</span><span class="o">.</span><span class="n">assets</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">)</span>
 
 <span class="c1"># Fetch wallet status</span>
 <span class="n">status</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">wallet_status</span><span class="p">(</span>
-    <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span>      <span class="c1"># Required: exchange name</span>
-    <span class="n">asset</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">,</span>             <span class="c1"># Required: asset symbol</span>
+    <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span>      <span class="c1"># Required: exchange name</span>
+    <span class="n">asset</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">,</span>             <span class="c1"># Required: asset symbol</span>
     <span class="n">pandas</span><span class="o">=</span><span class="kc">True</span>              <span class="c1"># Optional: return DataFrame or list</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -2346,7 +2347,7 @@ a dedicated page with a Sync/Async tab in the
 <span class="n">data</span><span class="p">,</span> <span class="n">next_request</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">announcement</span><span class="p">(</span>
     <span class="n">page</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>                  <span class="c1"># Optional: page number (default: 1)</span>
     <span class="n">limit</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>              <span class="c1"># Optional: items per page (default: 1000)</span>
-    <span class="n">sort</span><span class="o">=</span><span class="s2">&quot;desc&quot;</span><span class="p">,</span>             <span class="c1"># Optional: &quot;asc&quot; or &quot;desc&quot; (default: desc)</span>
+    <span class="n">sort</span><span class="o">=</span><span class="s2">"desc"</span><span class="p">,</span>             <span class="c1"># Optional: "asc" or "desc" (default: desc)</span>
     <span class="n">key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>                <span class="c1"># Optional: sort key</span>
     <span class="n">exchange</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>           <span class="c1"># Optional: filter by exchange</span>
     <span class="n">category</span><span class="o">=</span><span class="kc">None</span>            <span class="c1"># Optional: filter by category</span>
@@ -2361,20 +2362,20 @@ a dedicated page with a Sync/Async tab in the
 <span class="n">data</span><span class="p">,</span> <span class="n">next_request</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">token</span><span class="o">.</span><span class="n">updates</span><span class="p">(</span>
     <span class="n">page</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>                  <span class="c1"># Optional: page number</span>
     <span class="n">limit</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>              <span class="c1"># Optional: items per page</span>
-    <span class="nb">type</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>               <span class="c1"># Optional: &quot;listed&quot; or &quot;delisted&quot;</span>
+    <span class="nb">type</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>               <span class="c1"># Optional: "listed" or "delisted"</span>
 <span class="p">)</span>
 </code></pre></div>
 <h4 id="cex-symbol">CEX Symbol<a class="headerlink" href="#cex-symbol" title="Permanent link">&para;</a></h4>
 <p>Per-base / per-symbol CEX metadata and aggregates: trading status, tags,
 cautions, delistings, volume, open interest, and liquidation.</p>
-<div class="highlight"><pre><span></span><code><span class="n">metadata</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">metadata</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">)</span>
-<span class="n">tags</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">tags</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">)</span>
-<span class="n">cautions</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">cautions</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">)</span>
-<span class="n">delistings</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">delistings</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">)</span>
-<span class="n">volume</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">volume</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">)</span>
-<span class="n">oi</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">oi</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">)</span>
-<span class="n">oi_stats</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">oi_stats</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">currency</span><span class="o">=</span><span class="s2">&quot;USD&quot;</span><span class="p">)</span>
-<span class="n">liquidation</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">liquidation</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="s2">&quot;24h&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">metadata</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">metadata</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">)</span>
+<span class="n">tags</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">tags</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">)</span>
+<span class="n">cautions</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">cautions</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">)</span>
+<span class="n">delistings</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">delistings</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">)</span>
+<span class="n">volume</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">volume</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">)</span>
+<span class="n">oi</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">oi</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">)</span>
+<span class="n">oi_stats</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">oi_stats</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">currency</span><span class="o">=</span><span class="s2">"USD"</span><span class="p">)</span>
+<span class="n">liquidation</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">symbol</span><span class="o">.</span><span class="n">liquidation</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="s2">"24h"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="derivatives-and-leverage">Derivatives and Leverage<a class="headerlink" href="#derivatives-and-leverage" title="Permanent link">&para;</a></h3>
 <p>Perpetual funding, liquidations, open interest, and margin-borrow rates.</p>
@@ -2384,53 +2385,61 @@ cautions, delistings, volume, open interest, and liquidation.</p>
 <span class="n">exchanges</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">exchanges</span><span class="p">()</span>
 
 <span class="c1"># Get supported symbols</span>
-<span class="n">symbols</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">)</span>
+<span class="n">symbols</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">)</span>
 
 <span class="c1"># Fetch historical funding rates</span>
 <span class="n">df</span><span class="p">,</span> <span class="n">next_request</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">history</span><span class="p">(</span>
-    <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span>      <span class="c1"># Required: exchange name</span>
-    <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span>       <span class="c1"># Required: trading pair</span>
+    <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span>      <span class="c1"># Required: exchange name</span>
+    <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span>       <span class="c1"># Required: trading pair</span>
     <span class="n">page</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>                  <span class="c1"># Optional: page number</span>
     <span class="n">limit</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>              <span class="c1"># Optional: items per page</span>
     <span class="n">fromDateTime</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>       <span class="c1"># Optional: start datetime</span>
     <span class="n">toDateTime</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>         <span class="c1"># Optional: end datetime (cannot set both from and to)</span>
-    <span class="n">sort</span><span class="o">=</span><span class="s2">&quot;desc&quot;</span><span class="p">,</span>             <span class="c1"># Optional: &quot;asc&quot; or &quot;desc&quot;</span>
+    <span class="n">sort</span><span class="o">=</span><span class="s2">"desc"</span><span class="p">,</span>             <span class="c1"># Optional: "asc" or "desc"</span>
     <span class="n">pandas</span><span class="o">=</span><span class="kc">True</span>              <span class="c1"># Optional: return DataFrame or dict</span>
 <span class="p">)</span>
 
 <span class="c1"># Fetch latest funding rate</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">latest</span><span class="p">(</span>
-    <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span>      <span class="c1"># Required: exchange name</span>
-    <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span>       <span class="c1"># Required: trading pair</span>
-    <span class="n">sort</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>               <span class="c1"># Optional: &quot;asc&quot; or &quot;desc&quot;</span>
+    <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span>      <span class="c1"># Required: exchange name</span>
+    <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span>       <span class="c1"># Required: trading pair</span>
+    <span class="n">sort</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>               <span class="c1"># Optional: "asc" or "desc"</span>
     <span class="n">limit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>              <span class="c1"># Optional: limit results</span>
     <span class="n">pandas</span><span class="o">=</span><span class="kc">True</span>              <span class="c1"># Optional: return DataFrame or dict</span>
+<span class="p">)</span>
+
+<span class="c1"># Funding rate gaps between exchanges, per token (raw dict)</span>
+<span class="n">gaps</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">funding_rate</span><span class="o">.</span><span class="n">gaps</span><span class="p">(</span>
+    <span class="n">time_range</span><span class="o">=</span><span class="s2">"now"</span><span class="p">,</span>        <span class="c1"># Optional: "now", "-1d", "-7d", "-30d"</span>
+    <span class="n">sort_key</span><span class="o">=</span><span class="s2">"apr"</span><span class="p">,</span>          <span class="c1"># Optional: "apr", "gap", "venues"</span>
+    <span class="n">min_venues</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>            <span class="c1"># Optional: minimum exchanges with a rate</span>
+    <span class="n">exchanges</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>          <span class="c1"># Optional: e.g. "binance,bybit,okx"</span>
 <span class="p">)</span>
 </code></pre></div>
 <h4 id="liquidation">Liquidation<a class="headerlink" href="#liquidation" title="Permanent link">&para;</a></h4>
 <p>CEX futures liquidation data: recent events, a firehose feed, heatmaps, maps,
 and bucketed history.</p>
-<div class="highlight"><pre><span></span><code><span class="n">events</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">events</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 <span class="n">feed</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">feed</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>                       <span class="c1"># most recent across all symbols</span>
-<span class="n">heatmap</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">&quot;1h&quot;</span><span class="p">,</span> <span class="n">topN</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>      <span class="c1"># window: 1h/4h/24h, topN 1-30</span>
-<span class="n">stats</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">&quot;1h&quot;</span><span class="p">)</span>
-<span class="n">liq_map</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">quote</span><span class="o">=</span><span class="s2">&quot;USDT&quot;</span><span class="p">)</span>
+<span class="n">heatmap</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">"1h"</span><span class="p">,</span> <span class="n">topN</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>      <span class="c1"># window: 1h/4h/24h, topN 1-30</span>
+<span class="n">stats</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="s2">"1h"</span><span class="p">)</span>
+<span class="n">liq_map</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">quote</span><span class="o">=</span><span class="s2">"USDT"</span><span class="p">)</span>
 <span class="n">history</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">liquidation</span><span class="o">.</span><span class="n">symbol_history</span><span class="p">(</span>
-    <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">,</span> <span class="n">quote</span><span class="o">=</span><span class="s2">&quot;USDT&quot;</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">&quot;5m&quot;</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="s2">&quot;24h&quot;</span>
+    <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">,</span> <span class="n">quote</span><span class="o">=</span><span class="s2">"USDT"</span><span class="p">,</span> <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">"5m"</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="s2">"24h"</span>
 <span class="p">)</span>
 </code></pre></div>
 <h4 id="open-interest">Open Interest<a class="headerlink" href="#open-interest" title="Permanent link">&para;</a></h4>
 <p>CEX futures open interest: latest snapshots, reporting pairs, the token ×
 exchange matrix, top-line aggregates, and aggregated history.</p>
-<div class="highlight"><pre><span></span><code><span class="n">snapshot</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">open_interest</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">)</span>
-<span class="n">pairs</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">open_interest</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">)</span>
-<span class="n">overview</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">open_interest</span><span class="o">.</span><span class="n">overview</span><span class="p">(</span><span class="n">page</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="s2">&quot;desc&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">snapshot</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">open_interest</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">)</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">open_interest</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">)</span>
+<span class="n">overview</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">open_interest</span><span class="o">.</span><span class="n">overview</span><span class="p">(</span><span class="n">page</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="s2">"desc"</span><span class="p">)</span>
 <span class="n">summary</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">open_interest</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="n">topN</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-<span class="n">history</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">open_interest</span><span class="o">.</span><span class="n">history_aggregated</span><span class="p">(</span><span class="n">token_id</span><span class="o">=</span><span class="s2">&quot;bitcoin&quot;</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">&quot;1h&quot;</span><span class="p">)</span>
+<span class="n">history</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">open_interest</span><span class="o">.</span><span class="n">history_aggregated</span><span class="p">(</span><span class="n">token_id</span><span class="o">=</span><span class="s2">"bitcoin"</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">"1h"</span><span class="p">)</span>
 </code></pre></div>
 <h4 id="margin-borrow">Margin Borrow<a class="headerlink" href="#margin-borrow" title="Permanent link">&para;</a></h4>
 <p>Margin-borrow data for a single asset.</p>
-<div class="highlight"><pre><span></span><code><span class="n">data</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">margin_borrow</span><span class="p">(</span><span class="n">asset</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">data</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">margin_borrow</span><span class="p">(</span><span class="n">asset</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="pricing-and-cross-exchange">Pricing and Cross-Exchange<a class="headerlink" href="#pricing-and-cross-exchange" title="Permanent link">&para;</a></h3>
 <p>Cross-exchange premiums, index prices, and forex rates.</p>
@@ -2443,17 +2452,17 @@ exchange matrix, top-line aggregates, and aggregated history.</p>
 <span class="n">df</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">premium</span><span class="p">(</span>
     <span class="n">source_exchange</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>    <span class="c1"># Optional: source exchange</span>
     <span class="n">target_exchange</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>    <span class="c1"># Optional: target exchange</span>
-    <span class="n">asset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>              <span class="c1"># Optional: asset symbol (e.g., &quot;BTC&quot;)</span>
-    <span class="n">source_market</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>      <span class="c1"># Optional: &quot;spot&quot; or &quot;futures&quot;</span>
-    <span class="n">target_market</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>      <span class="c1"># Optional: &quot;spot&quot; or &quot;futures&quot;</span>
+    <span class="n">asset</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>              <span class="c1"># Optional: asset symbol (e.g., "BTC")</span>
+    <span class="n">source_market</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>      <span class="c1"># Optional: "spot" or "futures"</span>
+    <span class="n">target_market</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>      <span class="c1"># Optional: "spot" or "futures"</span>
     <span class="n">min_pdp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>            <span class="c1"># Optional: min price difference percentage</span>
     <span class="n">max_pdp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>            <span class="c1"># Optional: max price difference percentage</span>
-    <span class="n">token_include</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>      <span class="c1"># Optional: include specific tokens (full name, e.g. &quot;bitcoin&quot;)</span>
-    <span class="n">token_exclude</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>      <span class="c1"># Optional: exclude specific tokens (full name, e.g. &quot;bitcoin&quot;)</span>
+    <span class="n">token_include</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>      <span class="c1"># Optional: include specific tokens (full name, e.g. "bitcoin")</span>
+    <span class="n">token_exclude</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>      <span class="c1"># Optional: exclude specific tokens (full name, e.g. "bitcoin")</span>
     <span class="n">page</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>                  <span class="c1"># Optional: page number</span>
     <span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>               <span class="c1"># Optional: items per page</span>
-    <span class="n">sort</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>               <span class="c1"># Optional: &quot;asc&quot; or &quot;desc&quot;</span>
-    <span class="n">key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>                <span class="c1"># Optional: sort key (e.g., &quot;pdp&quot;)</span>
+    <span class="n">sort</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>               <span class="c1"># Optional: "asc" or "desc"</span>
+    <span class="n">key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>                <span class="c1"># Optional: sort key (e.g., "pdp")</span>
     <span class="n">pandas</span><span class="o">=</span><span class="kc">True</span>              <span class="c1"># Optional: return DataFrame or dict</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -2465,10 +2474,10 @@ for the full list.</p>
 <h4 id="index-price">Index Price<a class="headerlink" href="#index-price" title="Permanent link">&para;</a></h4>
 <p>Historical index-price time series for a single asset.</p>
 <div class="highlight"><pre><span></span><code><span class="n">data</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">index_price</span><span class="p">(</span>
-    <span class="n">asset</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">,</span>
-    <span class="n">from_</span><span class="o">=</span><span class="s2">&quot;now - 1 month&quot;</span><span class="p">,</span>   <span class="c1"># from_ has a trailing underscore (from is a keyword);</span>
-    <span class="n">to</span><span class="o">=</span><span class="s2">&quot;now&quot;</span><span class="p">,</span>                <span class="c1"># the wire-level query param is still &quot;from&quot;</span>
-    <span class="n">interval</span><span class="o">=</span><span class="s2">&quot;5m&quot;</span><span class="p">,</span>
+    <span class="n">asset</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">,</span>
+    <span class="n">from_</span><span class="o">=</span><span class="s2">"now - 1 month"</span><span class="p">,</span>   <span class="c1"># from_ has a trailing underscore (from is a keyword);</span>
+    <span class="n">to</span><span class="o">=</span><span class="s2">"now"</span><span class="p">,</span>                <span class="c1"># the wire-level query param is still "from"</span>
+    <span class="n">interval</span><span class="o">=</span><span class="s2">"5m"</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 <h4 id="forex">Forex<a class="headerlink" href="#forex" title="Permanent link">&para;</a></h4>
@@ -2478,7 +2487,7 @@ for the full list.</p>
 
 <span class="c1"># Fetch forex data</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">forex</span><span class="p">(</span>
-    <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;USD-KRW&quot;</span><span class="p">,</span>        <span class="c1"># Required: currency pair</span>
+    <span class="n">symbol</span><span class="o">=</span><span class="s2">"USD-KRW"</span><span class="p">,</span>        <span class="c1"># Required: currency pair</span>
     <span class="n">pandas</span><span class="o">=</span><span class="kc">True</span>              <span class="c1"># Optional: return DataFrame or dict</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -2492,7 +2501,7 @@ for the full list.</p>
     <span class="n">limit</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>              <span class="c1"># Optional: items per page</span>
     <span class="n">category</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>           <span class="c1"># Optional: filter by category</span>
     <span class="n">key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>                <span class="c1"># Optional: sort key</span>
-    <span class="n">sort</span><span class="o">=</span><span class="s2">&quot;desc&quot;</span>              <span class="c1"># Optional: &quot;asc&quot; or &quot;desc&quot;</span>
+    <span class="n">sort</span><span class="o">=</span><span class="s2">"desc"</span>              <span class="c1"># Optional: "asc" or "desc"</span>
 <span class="p">)</span>
 
 <span class="c1"># Fetch messages</span>
@@ -2501,7 +2510,7 @@ for the full list.</p>
     <span class="n">page</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>                  <span class="c1"># Optional: page number</span>
     <span class="n">limit</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>              <span class="c1"># Optional: items per page</span>
     <span class="n">key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>                <span class="c1"># Optional: sort key</span>
-    <span class="n">sort</span><span class="o">=</span><span class="s2">&quot;desc&quot;</span><span class="p">,</span>             <span class="c1"># Optional: &quot;asc&quot; or &quot;desc&quot;</span>
+    <span class="n">sort</span><span class="o">=</span><span class="s2">"desc"</span><span class="p">,</span>             <span class="c1"># Optional: "asc" or "desc"</span>
     <span class="n">category</span><span class="o">=</span><span class="kc">None</span>            <span class="c1"># Optional: filter by category</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -2512,14 +2521,14 @@ for the full list.</p>
 
 <span class="c1"># Fetch trend data</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">naver</span><span class="o">.</span><span class="n">trend</span><span class="p">(</span>
-    <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC&quot;</span><span class="p">,</span>            <span class="c1"># Required: symbol to search</span>
+    <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC"</span><span class="p">,</span>            <span class="c1"># Required: symbol to search</span>
     <span class="n">pandas</span><span class="o">=</span><span class="kc">True</span>              <span class="c1"># Optional: return DataFrame or list</span>
 <span class="p">)</span>
 </code></pre></div>
 <h2 id="websockets">WebSockets<a class="headerlink" href="#websockets" title="Permanent link">&para;</a></h2>
 <p>Stream real-time market data over the DataMaxi+ WebSocket API. The WebSocket
 client is <strong>async-only</strong> and lives behind the <code>ws</code> extra:</p>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;datamaxi[ws]&quot;</span>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"datamaxi[ws]"</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datamaxi.aio.ws</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncDatamaxiWS</span>
@@ -2528,9 +2537,9 @@ client is <strong>async-only</strong> and lives behind the <code>ws</code> extra
 <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="c1"># Reads DATAMAXI_API_KEY from the environment, or pass api_key=... explicitly.</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">AsyncDatamaxiWS</span><span class="p">()</span> <span class="k">as</span> <span class="n">ws</span><span class="p">:</span>
-        <span class="n">stream</span> <span class="o">=</span> <span class="k">await</span> <span class="n">ws</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="s2">&quot;BTC-USDT@binance&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">)</span>
+        <span class="n">stream</span> <span class="o">=</span> <span class="k">await</span> <span class="n">ws</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="s2">"BTC-USDT@binance"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">)</span>
         <span class="k">async</span> <span class="k">for</span> <span class="n">msg</span> <span class="ow">in</span> <span class="n">stream</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">[</span><span class="s2">&quot;s&quot;</span><span class="p">],</span> <span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;p&quot;</span><span class="p">))</span>  <span class="c1"># symbol, price</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">[</span><span class="s2">"s"</span><span class="p">],</span> <span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"p"</span><span class="p">))</span>  <span class="c1"># symbol, price</span>
 
 
 <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
@@ -2598,12 +2607,6 @@ you can also read the expected shape at runtime via <code>ws.&lt;channel&gt;.par
 <td>— (no params)</td>
 <td>Pro+</td>
 </tr>
-<tr>
-<td><code>ws.announcement_internal</code></td>
-<td><code>subscribe()</code></td>
-<td>— (no params)</td>
-<td>Pro+</td>
-</tr>
 </tbody>
 </table>
 <h3 id="multiplexing-and-filtering">Multiplexing and filtering<a class="headerlink" href="#multiplexing-and-filtering" title="Permanent link">&para;</a></h3>
@@ -2612,15 +2615,15 @@ to. Because the protocol tags messages by payload fields (not by a subscription
 id), <code>subscribe()</code> yields <strong>every</strong> message on the channel — filter client-side
 by symbol (<code>msg["s"]</code>) when you subscribe to more than one:</p>
 <div class="highlight"><pre><span></span><code><span class="n">stream</span> <span class="o">=</span> <span class="k">await</span> <span class="n">ws</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span>
-    <span class="s2">&quot;BTC-USDT@binance&quot;</span><span class="p">,</span> <span class="s2">&quot;ETH-USDT@binance&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span>
+    <span class="s2">"BTC-USDT@binance"</span><span class="p">,</span> <span class="s2">"ETH-USDT@binance"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span>
 <span class="p">)</span>
 <span class="k">async</span> <span class="k">for</span> <span class="n">msg</span> <span class="ow">in</span> <span class="n">stream</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">msg</span><span class="p">[</span><span class="s2">&quot;s&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;BTC-USDT&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">msg</span><span class="p">[</span><span class="s2">"s"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"BTC-USDT"</span><span class="p">:</span>
         <span class="n">handle_btc</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 </code></pre></div>
 <p>Add or drop params on the fly:</p>
-<div class="highlight"><pre><span></span><code><span class="k">await</span> <span class="n">ws</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="s2">&quot;SOL-USDT@binance&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">)</span>   <span class="c1"># add</span>
-<span class="k">await</span> <span class="n">ws</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">unsubscribe</span><span class="p">(</span><span class="s2">&quot;SOL-USDT@binance&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">)</span> <span class="c1"># remove</span>
+<div class="highlight"><pre><span></span><code><span class="k">await</span> <span class="n">ws</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="s2">"SOL-USDT@binance"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">)</span>   <span class="c1"># add</span>
+<span class="k">await</span> <span class="n">ws</span><span class="o">.</span><span class="n">ticker</span><span class="o">.</span><span class="n">unsubscribe</span><span class="p">(</span><span class="s2">"SOL-USDT@binance"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">)</span> <span class="c1"># remove</span>
 </code></pre></div>
 <blockquote>
 <p>Not every channel supports removing an individual param server-side —
@@ -2630,7 +2633,7 @@ by symbol (<code>msg["s"]</code>) when you subscribe to more than one:</p>
 <h3 id="firehose-feeds">Firehose feeds<a class="headerlink" href="#firehose-feeds" title="Permanent link">&para;</a></h3>
 <p><code>ws.liquidation_feed</code> needs no subscription — call <code>stream()</code> and consume:</p>
 <div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">for</span> <span class="n">evt</span> <span class="ow">in</span> <span class="k">await</span> <span class="n">ws</span><span class="o">.</span><span class="n">liquidation_feed</span><span class="o">.</span><span class="n">stream</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">evt</span><span class="p">[</span><span class="s2">&quot;s&quot;</span><span class="p">],</span> <span class="n">evt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;sd&quot;</span><span class="p">),</span> <span class="n">evt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;p&quot;</span><span class="p">))</span>  <span class="c1"># symbol, side, price</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">evt</span><span class="p">[</span><span class="s2">"s"</span><span class="p">],</span> <span class="n">evt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sd"</span><span class="p">),</span> <span class="n">evt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"p"</span><span class="p">))</span>  <span class="c1"># symbol, side, price</span>
 </code></pre></div>
 <h3 id="reconnect-and-keepalive">Reconnect and keepalive<a class="headerlink" href="#reconnect-and-keepalive" title="Permanent link">&para;</a></h3>
 <p>The client is resilient by default:</p>
@@ -2647,7 +2650,7 @@ by symbol (<code>msg["s"]</code>) when you subscribe to more than one:</p>
 connections close cleanly, or manage it yourself:</p>
 <div class="highlight"><pre><span></span><code><span class="n">ws</span> <span class="o">=</span> <span class="n">AsyncDatamaxiWS</span><span class="p">()</span>
 <span class="k">try</span><span class="p">:</span>
-    <span class="k">async</span> <span class="k">for</span> <span class="n">msg</span> <span class="ow">in</span> <span class="k">await</span> <span class="n">ws</span><span class="o">.</span><span class="n">forex</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="s2">&quot;USD-KRW&quot;</span><span class="p">):</span>
+    <span class="k">async</span> <span class="k">for</span> <span class="n">msg</span> <span class="ow">in</span> <span class="k">await</span> <span class="n">ws</span><span class="o">.</span><span class="n">forex</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="s2">"USD-KRW"</span><span class="p">):</span>
         <span class="o">...</span>
 <span class="k">finally</span><span class="p">:</span>
     <span class="k">await</span> <span class="n">ws</span><span class="o">.</span><span class="n">aclose</span><span class="p">()</span>
@@ -2671,12 +2674,12 @@ as <code>TypedDict</code>s, and field meanings are documented in the
 <h2 id="response-types">Response Types<a class="headerlink" href="#response-types" title="Permanent link">&para;</a></h2>
 <p>Most methods return pandas DataFrames by default. Set <code>pandas=False</code> to get raw dict/list responses.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># DataFrame response (default)</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">&quot;1d&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>  <span class="c1"># &lt;class &#39;pandas.core.frame.DataFrame&#39;&gt;</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">"1d"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>  <span class="c1"># &lt;class 'pandas.core.frame.DataFrame'&gt;</span>
 
 <span class="c1"># Dict response</span>
-<span class="n">data</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">&quot;1d&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">,</span> <span class="n">pandas</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>  <span class="c1"># &lt;class &#39;dict&#39;&gt;</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">"1d"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">,</span> <span class="n">pandas</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>  <span class="c1"># &lt;class 'dict'&gt;</span>
 </code></pre></div>
 <p>Response metadata (rate-limit headers, etc.) is available on the client after a
 call via <code>maxi.&lt;resource&gt;.last_response</code>. The older <code>show_limit_usage</code> /
@@ -2729,18 +2732,18 @@ and will be removed in a future major release.</p>
 <span class="n">maxi</span> <span class="o">=</span> <span class="n">Datamaxi</span><span class="p">()</span>
 
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">df</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">&quot;1d&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">maxi</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="p">(</span><span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">"1d"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span><span class="p">)</span>
 <span class="k">except</span> <span class="n">ClientError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Client error </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">error_message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Client error </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">error_message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="k">except</span> <span class="n">ServerError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Server error </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Server error </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="async-client">Async Client<a class="headerlink" href="#async-client" title="Permanent link">&para;</a></h2>
 <p><code>AsyncDatamaxi</code> is the asynchronous counterpart to <code>Datamaxi</code> (built on
 <a href="https://www.python-httpx.org/">httpx</a>). It mirrors the same resource tree and
 arguments, with one rule: every method is a coroutine and must be <code>await</code>ed.
 Install the async extra:</p>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;datamaxi[async]&quot;</span>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"datamaxi[async]"</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datamaxi.aio</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncDatamaxi</span>
@@ -2750,7 +2753,7 @@ Install the async extra:</p>
     <span class="c1"># Reads DATAMAXI_API_KEY from the environment, or pass api_key=... explicitly.</span>
     <span class="k">async</span> <span class="k">with</span> <span class="n">AsyncDatamaxi</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
         <span class="n">df</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">cex</span><span class="o">.</span><span class="n">candle</span><span class="p">(</span>
-            <span class="n">exchange</span><span class="o">=</span><span class="s2">&quot;binance&quot;</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">&quot;BTC-USDT&quot;</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">&quot;1d&quot;</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">&quot;spot&quot;</span>
+            <span class="n">exchange</span><span class="o">=</span><span class="s2">"binance"</span><span class="p">,</span> <span class="n">symbol</span><span class="o">=</span><span class="s2">"BTC-USDT"</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">"1d"</span><span class="p">,</span> <span class="n">market</span><span class="o">=</span><span class="s2">"spot"</span>
         <span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 
@@ -2813,20 +2816,20 @@ test stack installs them so the async and WebSocket suites can run.</p>
 uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements/requirements-test.txt
 
 <span class="c1"># Run keyless tests (no API key required) — this is the lane CI runs on every push</span>
-uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;not integration&quot;</span><span class="w"> </span>-v
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not integration"</span><span class="w"> </span>-v
 
 <span class="c1"># Run integration tests (requires API key)</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">DATAMAXI_API_KEY</span><span class="o">=</span><span class="s2">&quot;your_api_key&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">DATAMAXI_API_KEY</span><span class="o">=</span><span class="s2">"your_api_key"</span>
 uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-v
 
 <span class="c1"># Test specific endpoint groups using markers</span>
-uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;cex&quot;</span><span class="w"> </span>-v
-uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;funding&quot;</span><span class="w"> </span>-v
-uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;premium&quot;</span><span class="w"> </span>-v
-uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;forex&quot;</span><span class="w"> </span>-v
-uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;telegram&quot;</span><span class="w"> </span>-v
-uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;naver&quot;</span><span class="w"> </span>-v
-uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;types&quot;</span><span class="w"> </span>-v
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">"cex"</span><span class="w"> </span>-v
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">"funding"</span><span class="w"> </span>-v
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">"premium"</span><span class="w"> </span>-v
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">"forex"</span><span class="w"> </span>-v
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">"telegram"</span><span class="w"> </span>-v
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">"naver"</span><span class="w"> </span>-v
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/test_integration.py<span class="w"> </span>-m<span class="w"> </span><span class="s2">"types"</span><span class="w"> </span>-v
 
 <span class="c1"># Run all tests</span>
 uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/<span class="w"> </span>-v
@@ -2835,6 +2838,7 @@ uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </sp
 <ul>
 <li><a href="https://datamaxiplus.com/">Official Website</a></li>
 <li><a href="https://docs.datamaxiplus.com/">Documentation</a></li>
+<li><a href="https://t.me/datamaxiplus_global">Telegram (EN)</a></li>
 </ul>
 <h2 id="contributing">Contributing<a class="headerlink" href="#contributing" title="Permanent link">&para;</a></h2>
 <p>We welcome contributions!
@@ -2947,7 +2951,7 @@ If you discover a bug in this project, please feel free to open an issue to disc
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2024 DataMaxi+
+      Copyright &copy; 2027 DataMaxi+
     </div>
   
   
@@ -2987,10 +2991,15 @@ If you discover a bug in this project, please feel free to open an issue to disc
     
     
     
-      
-      
+    <a href="https://t.me/datamaxiplus_global" target="_blank" rel="noopener" title="Telegram (EN)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg>
+    </a>
+  
     
-    <a href="https://t.me/datamaxiplus" target="_blank" rel="noopener" title="t.me" class="md-social__link">
+    
+    
+    
+    <a href="https://t.me/datamaxiplus" target="_blank" rel="noopener" title="Telegram (KR)" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg>
     </a>
   
